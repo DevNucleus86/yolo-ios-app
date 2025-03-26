@@ -1,10 +1,10 @@
 <a href="https://www.ultralytics.com/" target="_blank"><img src="https://raw.githubusercontent.com/ultralytics/assets/main/logo/Ultralytics_Logotype_Original.svg" width="320" alt="Ultralytics logo"></a>
 
-# 🚀 Ultralytics YOLO iOS App
+# 🚀 Ultralytics YOLO for iOS: App and Swift Package
 
 [![Ultralytics Actions](https://github.com/ultralytics/yolo-ios-app/actions/workflows/format.yml/badge.svg)](https://github.com/ultralytics/yolo-ios-app/actions/workflows/format.yml) <a href="https://discord.com/invite/ultralytics"><img alt="Discord" src="https://img.shields.io/discord/1089800235347353640?logo=discord&logoColor=white&label=Discord&color=blue"></a> <a href="https://community.ultralytics.com/"><img alt="Ultralytics Forums" src="https://img.shields.io/discourse/users?server=https%3A%2F%2Fcommunity.ultralytics.com&logo=discourse&label=Forums&color=blue"></a> <a href="https://reddit.com/r/ultralytics"><img alt="Ultralytics Reddit" src="https://img.shields.io/reddit/subreddit-subscribers/ultralytics?style=flat&logo=reddit&logoColor=white&label=Reddit&color=blue"></a>
 
-Welcome to the [Ultralytics YOLO iOS App](https://apps.apple.com/us/app/idetection/id1452689527) GitHub repository! 📖 Leveraging Ultralytics' advanced [YOLO11 object detection models](https://github.com/ultralytics/ultralytics), this app transforms your iOS device into an intelligent detection tool. Explore our guide to get started with the Ultralytics YOLO iOS App and discover the world in a new and exciting way.
+Welcome to the [Ultralytics YOLO iOS App](https://apps.apple.com/us/app/idetection/id1452689527) GitHub repository! 📖 Leveraging Ultralytics' advanced [YOLO11 models](https://github.com/ultralytics/ultralytics), this repository transforms your iOS device into an intelligent detection tool. Explore our guide to get started with the Ultralytics YOLO iOS App and discover the world in a new and exciting way.
 
 <div align="center">
   <a href="https://apps.apple.com/us/app/idetection/id1452689527" target="_blank"><img width="90%" src="https://github.com/ultralytics/ultralytics/assets/26833433/fd3c8a92-fec0-4253-b4ac-ee94f5ced3fb" alt="Ultralytics YOLO iOS App previews"></a>
@@ -28,85 +28,89 @@ Welcome to the [Ultralytics YOLO iOS App](https://apps.apple.com/us/app/idetecti
     <img src="https://raw.githubusercontent.com/ultralytics/assets/main/app/app-store.svg" width="15%" alt="Apple App store"></a>
 </div>
 
-## 🛠 Quickstart: Setting Up the Ultralytics YOLO iOS App
+## 📂 Content
 
-Getting started with the Ultralytics YOLO iOS App is straightforward. Follow these steps to install the app on your iOS device.
+This repository is a comprehensive project that includes:
 
-### Prerequisites
+### [**Ultralytics YOLO iOS App (Main App)**](https://github.com/ultralytics/yolo-ios-app/tree/main/YOLOiOSApp)
 
-Ensure you have the following before you start:
+A primary iOS application that allows easy real-time object detection on iOS devices. Simply drag and drop your custom model to use it in the app.
 
-- **Xcode:** The Ultralytics YOLO iOS App requires Xcode installed on your macOS machine. Download it from the [Mac App Store](https://apps.apple.com/us/app/xcode/id497799835).
+### [**Swift Package (YOLO Library)**](https://github.com/ultralytics/yolo-ios-app/tree/main/Sources/YOLO)
 
-- **An iOS Device:** For testing the app, you'll need an iPhone or iPad running [iOS 14.0](https://www.apple.com/ios/ios-18/) or later. Note: trained models can only work on iPhone or iPad running **iOS 17.0** or later.
+A lightweight library for iOS, iPadOS, and macOS that simplifies working with YOLO-based models like YOLO11.
+Easily integrate YOLO models into your app with a single line of code:
 
-- **An Apple Developer Account:** A free Apple Developer account will suffice for device testing. Sign up [here](https://developer.apple.com/) if you haven't already.
+```swift
+let result = model(uiImage)
+```
 
-### Installation
+```swift
+var body: some View {
+    YOLOCamera(
+        modelPathOrName: "yolo11n-seg",
+        task: .segment,
+        cameraPosition: .back
+    )
+    .ignoresSafeArea()
+}
+```
 
-1. **Clone the Repository:**
+## 🛠 Quickstart Guide
 
-   ```sh
-   git clone https://github.com/ultralytics/yolo-ios-app.git
-   ```
+If you're new to YOLO on mobile or just want to test your own model, we recommend starting with the main YOLOiOSApp.
 
-2. **Open the Project in Xcode:**
+[**Ultralytics YOLO iOS App (Main App)**](https://github.com/ultralytics/yolo-ios-app/tree/main/YOLOiOSApp)
 
-   Navigate to the cloned directory and open the `YOLO.xcodeproj` file.
+If you'd like to integrate YOLO into your own app, check out the Swift Package and example usage.
 
-   <p align="center">
-   <img width="50%" src="https://github.com/ultralytics/ultralytics/assets/26833433/e0053238-4a7c-4d18-8720-6ce24c73dea0" alt="XCode load project screenshot">
-   </p>
+[**Swift Package (YOLO Library)**](https://github.com/ultralytics/yolo-ios-app/tree/main/Sources/YOLO)
 
-   In Xcode, go to the project's target settings and choose your Apple Developer account under the "Signing & Capabilities" tab.
+[**Example Apps**](https://github.com/ultralytics/yolo-ios-app/tree/main/ExampleApps)
 
-3. **Add YOLO11 Models to the Project:**
+## ✨ Highlights
 
-   Since the YOLO CoreML models are not versioned in this repository, you'll need to either:
+**Real-Time Inference**
 
-   1. Create them by exporting your trained models to CoreML INT8 models using the `ultralytics` Python package (with `pip install ultralytics`).
+Achieve high-speed, high-accuracy object detection on iPhones and iPads using CoreML models.
 
-      ```python
-      from ultralytics import YOLO
+**Multi OS Support**
 
-      # Load a trained YOLO11 PyTorch model
-      model = YOLO("path/to/your/trained/model.pt")
+The Swift Package supports iOS, iPadOS, and macOS.
 
-      # Export the PyTorch model to CoreML INT8 format with NMS layers
-      # The imgsz property may be adjusted when you export a trained model
-      model.export(format="coreml", int8=True, nms=True, imgsz=640)
-      ```
+**Flexible Tasks**
 
-   2. Download the base models from our [GitHub release assets](https://github.com/ultralytics/yolo-ios-app/releases).
+Supports object detection, with segmentation, classification, pose estimation and oriented bounding box detection in the pipeline.
 
-      ```python
-      from ultralytics import YOLO
+## 🧪 Testing
 
-      # Loop through all YOLO11 model sizes and exclude any trained models from the loop
-      for size in ("n", "s", "m", "l", "x"):
-          # Load a base YOLO11 PyTorch model
-          model = YOLO(f"yolo11{size}.pt")
+The repository includes comprehensive unit tests for both the YOLO Swift Package and the example applications. These tests ensure the reliability and stability of the codebase.
 
-          # Export the PyTorch model to CoreML INT8 format with NMS layers
-          model.export(format="coreml", int8=True, nms=True)
-      ```
+### Running Tests
 
-   You should have 5 YOLO11 models in total. Place these in the `YOLO/Models` directory as seen in the Xcode screenshot below.
+Tests require CoreML model files which are not included in the repository due to their large size. To run the tests:
 
-4. **Run the Ultralytics YOLO iOS App:**
+1. Set `SKIP_MODEL_TESTS = false` in the test files you want to run with model testing enabled
+2. Download the required CoreML models from [Ultralytics](https://github.com/ultralytics/ultralytics)
+3. Convert them to CoreML format using the Ultralytics Python library
+4. Add the `.mlpackage` files to your Xcode project
+5. Run the tests using Xcode's test navigator
 
-   Connect your iOS device and select it as the run target. Press the Run button to install the app on your device.
+If you don't have the model files, you can still run the tests with `SKIP_MODEL_TESTS = true`, which will skip model-dependent tests.
 
-   <p align="center">
-   <img width="100%" src="https://github.com/ultralytics/ultralytics/assets/26833433/d2c6a7b7-fa8b-4130-a57f-4241f7a42ff2" alt="Ultralytics YOLO XCode screenshot">
-   </p>
+### Test Coverage
 
-## 🚀 Usage
+- **YOLO Swift Package**: Core functionality tests for object detection, segmentation, pose estimation, etc.
+- **Example Apps**: Tests for each example application, verifying UI components, model integration, and real-time inference.
 
-The Ultralytics YOLO iOS App is designed to be intuitive:
+### Test Documentation
 
-- **Real-Time Detection:** Launch the app and aim your camera at objects to detect them instantly.
-- **Multiple AI Models:** Select from a range of Ultralytics YOLO11 models, from YOLO11n 'nano' to YOLO11x 'x-large'.
+Each test directory includes a README.md with specific instructions for testing that component, including:
+
+- Required model files
+- How to obtain and convert models
+- Testing strategy
+- Test case explanations
 
 ## 💡 Contribute
 
